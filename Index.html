@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>PALXX - Portfolio</title>
+
+    <style>
+        /* =====================================
+                   RESET & BASE
+                ===================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a14;
+            color: #fff;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* =====================================
+                   WELCOME SCREEN
+                ===================================== */
+        #welcome-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #0a0a14;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            animation: fadeOutWelcome 1s ease 4.5s forwards;
+        }
+
+        #welcome-screen .logo-besar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #f5a623;
+            box-shadow: 0 0 60px rgba(245, 166, 35, 0.15);
+            animation: bounceIn 1.2s ease forwards;
+        }
+
+        #welcome-screen h1 {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-top: 16px;
+            color: #fff;
+            animation: slideUp 1s ease 0.3s forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        #welcome-screen h1 span {
+            background: linear-gradient(135deg, #f5a623, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #welcome-screen .welcome-sub {
+            font-size: 14px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: rgba(255, 255, 255, 0.2);
+            margin-top: 6px;
+            animation: slideUp 1s ease 0.5s forwards;
+            opacity: 0;
+            transform: translateY(30px);
+            max-width: 400px;
+            line-height: 1.6;
+        }
+
+        #welcome-screen .welcome-sub span {
+            color: #f5a623;
+            font-weight: 600;
+        }
+
+        #welcome-screen .loading-bar {
+            width: 200px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            margin-top: 20px;
+            overflow: hidden;
+            animation: slideUp 1s ease 0.9s forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        #welcome-screen .loading-bar span {
+            display: block;
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, #f5a623, #ffd700);
+            border-radius: 10px;
+            animation: loadingProgress 3.5s ease forwards;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0) rotate(-10deg);
+                opacity: 0;
+            }
+            60% {
+                transform: scale(1.1) rotate(2deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1) rotate(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes loadingProgress {
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes fadeOutWelcome {
+            to {
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+            }
+        }
+
+        /* =====================================
+                   MAIN APP
+                ===================================== */
+        #app-main {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            padding: 16px 20px 10px;
+            opacity: 0;
+            animation: fadeInMain 0.6s ease 4.8s forwards;
+        }
+
+        @keyframes fadeInMain {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* =====================================
+                   HEADER
+                ===================================== */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            flex-shrink: 0;
+        }
+
+        header .logo-kecil {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        header .logo-kecil img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(245, 166, 35, 0.2);
+        }
+
+        header .logo-kecil span {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #f5a623;
+        }
+
+        header .dev-tag {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.08);
+            letter-spacing: 2px;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 4px 14px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        header .dev-tag span {
+            color: #f5a623;
+            font-weight: 600;
+        }
+
+        /* =====================================
+                   PROFILE SECTION
+                ===================================== */
+        .profile-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 16px 0 12px;
+            flex-shrink: 0;
+        }
+
+        .profile-section .profile-wrapper {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .profile-section .profile-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 30px;
+            background: linear-gradient(to bottom, rgba(200, 180, 150, 0.3), rgba(200, 180, 150, 0.05));
+            border-radius: 2px;
+        }
+
+        .profile-section .profile-wrapper::after {
+            content: '';
+            position: absolute;
+            top: -32px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 4px;
+            background: rgba(200, 180, 150, 0.15);
+            border-radius: 4px;
+            border: 1px solid rgba(200, 180, 150, 0.05);
+        }
+
+        .profile-section .profile-pic {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(245, 166, 35, 0.2);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: block;
+            position: relative;
+        }
+
+        .profile-section .profile-pic.swing {
+            animation: swingEffect 0.8s ease forwards;
+        }
+
+        @keyframes swingEffect {
+            0% {
+                transform: rotate(0deg) scale(1);
+            }
+            20% {
+                transform: rotate(-12deg) scale(1.02);
+            }
+            40% {
+                transform: rotate(10deg) scale(1.02);
+            }
+            60% {
+                transform: rotate(-6deg) scale(1.01);
+            }
+            80% {
+                transform: rotate(4deg) scale(1);
+            }
+            100% {
+                transform: rotate(0deg) scale(1);
+            }
+        }
+
+        .profile-section .profile-name {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-top: 10px;
+            color: #fff;
+        }
+
+        .profile-section .profile-name span {
+            color: #f5a623;
+        }
+
+        .profile-section .profile-title {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.1);
+            letter-spacing: 4px;
+            margin-top: 2px;
+            font-weight: 300;
+        }
+
+        /* =====================================
+                   OPEN SECURE (PROMOSI)
+                ===================================== */
+        .promo-banner {
+            background: rgba(245, 166, 35, 0.02);
+            border: 1px solid rgba(245, 166, 35, 0.04);
+            border-radius: 12px;
+            padding: 10px 16px;
+            text-align: center;
+            margin-bottom: 10px;
+            flex-shrink: 0;
+        }
+
+        .promo-banner .promo-text {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.1);
+            letter-spacing: 0.5px;
+            line-height: 1.6;
+        }
+
+        .promo-banner .promo-text span {
+            color: #f5a623;
+            font-weight: 600;
+        }
+
+        /* =====================================
+                   CONTENT TABS
+                ===================================== */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            padding: 10px 0 14px;
+            flex-shrink: 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .tabs .tab-btn {
+            padding: 6px 20px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            background: rgba(255, 255, 255, 0.02);
+            color: rgba(255, 255, 255, 0.15);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .tabs .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.04);
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .tabs .tab-btn.active {
+            background: rgba(245, 166, 35, 0.06);
+            border-color: rgba(245, 166, 35, 0.1);
+            color: #f5a623;
+        }
+
+        /* =====================================
+                   CONTENT AREA
+                ===================================== */
+        .content-area {
+            flex: 1;
+            overflow-y: auto;
+            padding-top: 12px;
+        }
+
+        .content-area::-webkit-scrollbar {
+            width: 2px;
+        }
+        .content-area::-webkit-scrollbar-thumb {
+            background: rgba(245, 166, 35, 0.12);
+            border-radius: 10px;
+        }
+
+        .content-page {
+            display: none;
+            animation: fadeContent 0.3s ease forwards;
+        }
+
+        .content-page.active {
+            display: block;
+        }
+
+        @keyframes fadeContent {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =====================================
+                   PROJECTS
+                ===================================== */
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            padding: 14px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            background: rgba(255, 255, 255, 0.03);
+            border-color: rgba(245, 166, 35, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .project-card .project-icon {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        .project-card .project-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.6);
+            letter-spacing: 0.5px;
+        }
+
+        .project-card .project-desc {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.06);
+            margin-top: 2px;
+            letter-spacing: 0.5px;
+        }
+
+        /* =====================================
+                   MUSIK PAGE (ganti sertifikat)
+                ===================================== */
+        .musik-container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .musik-container .music-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .musik-container .music-item:hover {
+            background: rgba(255, 255, 255, 0.03);
+            border-color: rgba(245, 166, 35, 0.04);
+        }
+
+        .musik-container .music-item.active {
+            background: rgba(245, 166, 35, 0.04);
+            border-color: rgba(245, 166, 35, 0.08);
+        }
+
+        .musik-container .music-item .music-title {
+            font-size: 13px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.4);
+            flex: 1;
+            letter-spacing: 0.5px;
+        }
+
+        .musik-container .music-item.active .music-title {
+            color: #f5a623;
+        }
+
+        .musik-container .music-item .music-play-icon {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.05);
+        }
+
+        .musik-container .music-item.active .music-play-icon {
+            color: #f5a623;
+        }
+
+        .musik-container .music-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 6px;
+        }
+
+        .musik-container .music-controls .btn-music {
+            padding: 6px 20px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            background: rgba(255, 255, 255, 0.02);
+            color: rgba(255, 255, 255, 0.15);
+            font-size: 11px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .musik-container .music-controls .btn-music:hover {
+            background: rgba(245, 166, 35, 0.04);
+            border-color: rgba(245, 166, 35, 0.06);
+            color: #fff;
+        }
+
+        .musik-container .music-status {
+            text-align: center;
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.03);
+            letter-spacing: 0.5px;
+            margin-top: 4px;
+            min-height: 16px;
+        }
+
+        /* =====================================
+                   SOCIAL
+                ===================================== */
+        .social-grid {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .social-item {
+            padding: 10px 18px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            background: rgba(255, 255, 255, 0.02);
+            color: rgba(255, 255, 255, 0.2);
+            font-size: 12px;
+            text-decoration: none;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .social-item:hover {
+            background: rgba(255, 255, 255, 0.04);
+            color: rgba(255, 255, 255, 0.4);
+            border-color: rgba(245, 166, 35, 0.05);
+        }
+
+        /* =====================================
+                   RESPONSIVE
+                ===================================== */
+        @media (max-width: 600px) {
+            #welcome-screen .logo-besar {
+                width: 80px;
+                height: 80px;
+            }
+            #welcome-screen h1 {
+                font-size: 24px;
+                letter-spacing: 3px;
+            }
+            #welcome-screen .welcome-sub {
+                font-size: 12px;
+                letter-spacing: 2px;
+            }
+
+            #app-main {
+                padding: 12px 14px 8px;
+            }
+
+            .profile-section .profile-pic {
+                width: 100px;
+                height: 100px;
+            }
+
+            .profile-section .profile-name {
+                font-size: 18px;
+                letter-spacing: 2px;
+            }
+
+            .tabs .tab-btn {
+                font-size: 9px;
+                padding: 4px 14px;
+                letter-spacing: 1px;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+
+            .project-card {
+                padding: 10px 10px;
+            }
+            .project-card .project-title {
+                font-size: 11px;
+            }
+
+            header .logo-kecil span {
+                font-size: 13px;
+            }
+            header .dev-tag {
+                font-size: 9px;
+                padding: 3px 10px;
+            }
+            .promo-banner .promo-text {
+                font-size: 10px;
+            }
+            .musik-container .music-item .music-title {
+                font-size: 12px;
+            }
+            .musik-container .music-controls .btn-music {
+                font-size: 10px;
+                padding: 5px 16px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-section .profile-pic {
+                width: 80px;
+                height: 80px;
+            }
+
+            .social-item {
+                font-size: 10px;
+                padding: 6px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =============================================
+    WELCOME SCREEN
+    ============================================= -->
+    <div id="welcome-screen">
+        <img class="logo-besar" src="https://files.catbox.moe/1bl2kc.jpg" alt="Logo PALXX" />
+        <h1>WELCOME TO <span>PALXX</span></h1>
+        <div class="welcome-sub">
+            ✦ Hi, I'm <span>PALXX OFFC</span> — Cyber Security &amp; Mobile Developer ✦
+            <br />
+            Exploring the digital world, one project at a time.
+        </div>
+        <div class="loading-bar">
+            <span></span>
+        </div>
+    </div>
+
+    <!-- =============================================
+    MAIN APP
+    ============================================= -->
+    <div id="app-main">
+
+        <!-- HEADER -->
+        <header>
+            <div class="logo-kecil">
+                <img src="https://files.catbox.moe/1bl2kc.jpg" alt="Logo" />
+                <span>PALXX</span>
+            </div>
+            <div class="dev-tag">⚡ <span>PALXX-OFFC</span></div>
+        </header>
+
+        <!-- PROFILE SECTION -->
+        <div class="profile-section">
+            <div class="profile-wrapper">
+                <img
+                class="profile-pic"
+                id="profilePic"
+                src="https://files.catbox.moe/leaduf.jpg"
+                alt="Profile Photo"
+                onclick="swingPhoto()"
+                />
+            </div>
+            <div class="profile-name">PALXX <span>·</span></div>
+            <div class="profile-title">✦ DEVELOPER ✦</div>
+        </div>
+
+        <!-- PROMO BANNER (OPEN SECURE) -->
+        <div class="promo-banner">
+      
